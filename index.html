@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تشطيب برو SaaS | إدارة حسابات مينا & جرجس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #f4f7fb;
+      color: #0f172a;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+    .saas-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .saas-input {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.925rem;
+      transition: all 0.2s;
+      outline: none;
+    }
+    .saas-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
+    }
+    /* Sidebar Transitions */
+    #sidebar {
+      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-collapsed {
+      width: 82px !important;
+    }
+    .sidebar-collapsed .sidebar-text,
+    .sidebar-collapsed .sidebar-badge,
+    .sidebar-collapsed .sidebar-section-title {
+      display: none !important;
+    }
+    .sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .nav-item.active svg {
+      color: #ffffff !important;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#f4f7fb]">
+
+  <!-- ==================== 1. USER SELECTION GATE ==================== -->
+  <div id="userGateModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 text-center">
+      <div class="w-16 h-16 bg-gradient-to-tr from-blue-600 to-sky-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      </div>
+      <h2 class="text-2xl font-black text-slate-900 mb-1">تشطيب برو SaaS</h2>
+      <p class="text-slate-500 text-sm mb-6">اختار مين اللي داخل دلوقتي لتسجيل الفواتير والمصاريف</p>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <button onclick="selectActiveUser('مينا')" class="group p-5 rounded-2xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50/60 transition-all flex flex-col items-center gap-2.5 active:scale-95">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">م</div>
+          <span class="font-extrabold text-slate-800 text-lg">مينا</span>
+          <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">دخول الحساب</span>
+        </button>
+
+        <button onclick="selectActiveUser('جرجس')" class="group p-5 rounded-2xl border-2 border-slate-200 hover:border-sky-600 hover:bg-sky-50/60 transition-all flex flex-col items-center gap-2.5 active:scale-95">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-black text-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">ج</div>
+          <span class="font-extrabold text-slate-800 text-lg">جرجس</span>
+          <span class="text-[11px] font-semibold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full">دخول الحساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:min-w-[300px] z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastContent" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-3"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+  <!-- ==================== 2. COLLAPSIBLE SIDEBAR ==================== -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 right-0 h-screen w-72 bg-white border-l border-slate-200/90 z-40 flex flex-col justify-between translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
+    
+    <!-- Top Brand & Toggle -->
+    <div>
+      <div class="h-16 px-4 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center font-black shadow-md shadow-blue-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <div class="sidebar-text whitespace-nowrap">
+            <div class="font-black text-slate-900 text-base leading-tight">تشطيب برو <span class="text-blue-600">SaaS</span></div>
+            <div class="text-[11px] text-slate-400 font-semibold">شقة مينا & شقة جرجس</div>
+          </div>
+        </div>
+
+        <!-- Collapse Button (Desktop) -->
+        <button onclick="toggleDesktopSidebar()" class="hidden lg:flex p-2 rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" title="طي / فتح القائمة">
+          <svg id="collapseArrowIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Close Button (Mobile) -->
+        <button onclick="closeMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="p-3.5 space-y-1.5">
+        <div class="sidebar-section-title px-3 pt-1 pb-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">القائمة الرئيسية</div>
+
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-blue-50/70 hover:text-blue-700 font-bold text-sm transition">
+          <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span class="sidebar-text whitespace-nowrap">لوحة التحكم (Dashboard)</span>
+        </button>
+
+        <button onclick="switchTab('add-expense')" data-tab="add-expense" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-blue-50/70 hover:text-blue-700 font-bold text-sm transition">
+          <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="sidebar-text whitespace-nowrap">إضافة فاتورة / مصروف</span>
+        </button>
+
+        <button onclick="switchTab('categories')" data-tab="categories" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-blue-50/70 hover:text-blue-700 font-bold text-sm transition">
+          <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          <span class="sidebar-text whitespace-nowrap">البنود الأساسية والفرعية</span>
+        </button>
+
+        <button onclick="switchTab('workers')" data-tab="workers" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-blue-50/70 hover:text-blue-700 font-bold text-sm transition">
+          <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="sidebar-text whitespace-nowrap">سجل الصنايعية</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom User Card -->
+    <div class="p-3.5 border-t border-slate-100">
+      <button onclick="openUserModal()" class="w-full flex items-center justify-between p-3 rounded-2xl bg-blue-50/80 hover:bg-blue-100/80 border border-blue-100 transition">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div id="sidebarUserAvatar" class="w-9 h-9 shrink-0 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">م</div>
+          <div class="sidebar-text text-right whitespace-nowrap">
+            <div class="text-xs font-extrabold text-slate-900">المستخدم: <span class="activeUserText text-blue-700">---</span></div>
+            <div class="text-[10px] text-slate-500">اضغط لتبديل الحساب</div>
+          </div>
+        </div>
+        <svg class="sidebar-text w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 3. MAIN WORKSPACE ==================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Header Bar -->
+    <header class="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Mobile Menu Button -->
+        <button onclick="openMobileSidebar()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div>
+          <h1 id="pageHeaderTitle" class="font-extrabold text-slate-900 text-base sm:text-lg">لوحة التحكم والتحليلات</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchTab('add-expense')" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm shadow-blue-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          <span>فاتورة جديدة</span>
+        </button>
+
+        <button onclick="loadAllData(true)" title="تحديث ومزامنة" class="p-2.5 text-slate-500 hover:text-blue-600 bg-slate-100/80 hover:bg-blue-50 rounded-xl transition">
+          <svg id="syncIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Body -->
+    <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="space-y-6">
+        
+        <!-- KPI Cards with Arrows & Percentages -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          
+          <!-- Total Overall -->
+          <div class="saas-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">إجمالي مصاريف الشقتين</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+            </div>
+            <div class="text-2xl sm:text-3xl font-black text-slate-900" id="kpiTotalAll">0 ج.م</div>
+            <div class="mt-2.5 flex items-center gap-2 text-xs">
+              <span class="inline-flex items-center gap-0.5 font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                ↗ 100%
+              </span>
+              <span class="text-slate-400" id="kpiCountAll">0 حركة مسجلة</span>
+            </div>
+          </div>
+
+          <!-- Mina Total -->
+          <div class="saas-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">إجمالي حساب شقة مينا</span>
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-sm">م</div>
+            </div>
+            <div class="text-2xl sm:text-3xl font-black text-indigo-700" id="kpiTotalMina">0 ج.م</div>
+            <div class="mt-2.5 flex items-center justify-between text-xs">
+              <span class="inline-flex items-center gap-0.5 font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md" id="kpiMinaPct">
+                ↗ 0%
+              </span>
+              <span class="text-slate-400 truncate mr-1" id="kpiMinaBreakdown">خاص: 0 | مشترك: 0</span>
+            </div>
+          </div>
+
+          <!-- Gerges Total -->
+          <div class="saas-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">إجمالي حساب شقة جرجس</span>
+              <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-black text-sm">ج</div>
+            </div>
+            <div class="text-2xl sm:text-3xl font-black text-sky-600" id="kpiTotalGerges">0 ج.م</div>
+            <div class="mt-2.5 flex items-center justify-between text-xs">
+              <span class="inline-flex items-center gap-0.5 font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-md" id="kpiGergesPct">
+                ↗ 0%
+              </span>
+              <span class="text-slate-400 truncate mr-1" id="kpiGergesBreakdown">خاص: 0 | مشترك: 0</span>
+            </div>
+          </div>
+
+          <!-- Shared Total -->
+          <div class="saas-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">المصاريف المشتركة (50/50)</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              </div>
+            </div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-600" id="kpiTotalShared">0 ج.م</div>
+            <div class="mt-2.5 flex items-center justify-between text-xs">
+              <span class="inline-flex items-center gap-0.5 font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md" id="kpiSharedPct">
+                ⇄ 0%
+              </span>
+              <span class="text-slate-400" id="kpiSharedHalf">لكل شقة: 0 ج.م</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Bar Chart: Categories Comparison -->
+          <div class="saas-card p-5 lg:col-span-2 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-base">تحليل المصاريف حسب البنود الرئيسية</h3>
+                <p class="text-xs text-slate-400">مقارنة تكلفة كل بند بين شقة مينا وشقة جرجس</p>
+              </div>
+              <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">رسم بياني</span>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="categoriesBarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Doughnut Chart: Mina vs Gerges -->
+          <div class="saas-card p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">توزيع الميزانية الكلية</h3>
+              <p class="text-xs text-slate-400 mb-3">نسبة تكلفة شقة مينا مقابل شقة جرجس</p>
+            </div>
+            <div class="relative h-52 w-full flex items-center justify-center">
+              <canvas id="apartmentsDoughnutChart"></canvas>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-center text-xs">
+              <div class="bg-indigo-50/70 p-2 rounded-xl">
+                <span class="text-slate-500 block">شقة مينا</span>
+                <strong class="text-indigo-700 text-sm" id="chartMinaLabel">0 ج.م</strong>
+              </div>
+              <div class="bg-sky-50/70 p-2 rounded-xl">
+                <span class="text-slate-500 block">شقة جرجس</span>
+                <strong class="text-sky-700 text-sm" id="chartGergesLabel">0 ج.م</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transactions History (Responsive Table on Desktop + Cards on Mobile) -->
+        <div class="saas-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">سجل الفواتير والمصاريف التفصيلي</h3>
+              <p class="text-xs text-slate-400">فلتر حسب الشقة أو البند أو ابحث بالاسم</p>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <select id="filterAllocation" onchange="renderDashboard()" class="saas-input text-xs py-2.5">
+              <option value="ALL">كل الشقق (الكل)</option>
+              <option value="مينا">شقة مينا فقط</option>
+              <option value="جرجس">شقة جرجس فقط</option>
+              <option value="الاتنين">المشترك (الاتنين)</option>
+            </select>
+
+            <select id="filterMainCat" onchange="renderDashboard()" class="saas-input text-xs py-2.5">
+              <option value="ALL">كل البنود الرئيسية</option>
+            </select>
+
+            <select id="filterSubCat" onchange="renderDashboard()" class="saas-input text-xs py-2.5">
+              <option value="ALL">كل البنود الفرعية</option>
+            </select>
+
+            <input type="text" id="filterSearch" oninput="renderDashboard()" placeholder="🔍 بحث بالصنف أو الصنايعي..." class="saas-input text-xs py-2.5" />
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 text-xs bg-slate-50/70">
+                  <th class="py-3.5 px-3 font-extrabold">التاريخ</th>
+                  <th class="py-3.5 px-3 font-extrabold">النوع</th>
+                  <th class="py-3.5 px-3 font-extrabold">البند الرئيسي / الفرعي</th>
+                  <th class="py-3.5 px-3 font-extrabold">الصنف / البيان</th>
+                  <th class="py-3.5 px-3 font-extrabold">الإجمالي</th>
+                  <th class="py-3.5 px-3 font-extrabold">التخصيص</th>
+                  <th class="py-3.5 px-3 font-extrabold">بواسطة</th>
+                  <th class="py-3.5 px-2 font-extrabold text-center">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Cards List -->
+          <div id="expensesMobileCards" class="md:hidden space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ADD EXPENSE / INVOICE ==================== -->
+      <section id="tab-add-expense" class="hidden max-w-4xl mx-auto">
+        <div class="saas-card p-5 sm:p-8">
+          <div class="border-b border-slate-100 pb-4 mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-black text-slate-900">تسجيل فاتورة أو مصروف</h2>
+              <p class="text-xs text-slate-500 mt-0.5">يتم التسجيل بحساب: <span class="font-bold text-blue-600 activeUserText">---</span></p>
+            </div>
+            <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-xl text-xs font-bold">مزامنة فورية</span>
+          </div>
+
+          <form id="expenseForm" onsubmit="submitExpense(event)" class="space-y-6">
+            
+            <!-- 1. Movement Type -->
+            <div>
+              <label class="block text-sm font-extrabold text-slate-800 mb-2">1. نوع الحركة</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="expenseType" value="فاتورة" checked onchange="toggleExpenseTypeUI()" class="peer hidden" />
+                  <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 text-center transition">
+                    <div class="font-extrabold text-slate-800 text-sm">🧾 فاتورة</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">أصناف و/أو حساب صنايعي</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="expenseType" value="مصاريف عادية" onchange="toggleExpenseTypeUI()" class="peer hidden" />
+                  <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 text-center transition">
+                    <div class="font-extrabold text-slate-800 text-sm">💸 مصاريف عادية</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">نقل، إكرامية، مصروف مباشر</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Main Cat, Sub Cat, Date -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">البند الرئيسي *</label>
+                <select id="expMainCat" required class="saas-input">
+                  <option value="">-- اختر البند الرئيسي --</option>
+                </select>
+                <button type="button" onclick="switchTab('categories')" class="text-[11px] font-bold text-blue-600 hover:underline mt-1 inline-block">+ إضافة بند رئيسي</button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">البند الفرعي *</label>
+                <select id="expSubCat" required class="saas-input">
+                  <option value="">-- اختر البند الفرعي --</option>
+                </select>
+                <button type="button" onclick="switchTab('categories')" class="text-[11px] font-bold text-blue-600 hover:underline mt-1 inline-block">+ إضافة بند فرعي</button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ يوم الشراء *</label>
+                <input type="date" id="expDate" required class="saas-input" />
+              </div>
+            </div>
+
+            <!-- 3A. INVOICE SECTION (Items + Optional Worker Fee) -->
+            <div id="invoiceItemsSection" class="space-y-5">
+              
+              <!-- Global Price Mode Selector (Once for the entire invoice) -->
+              <div class="bg-blue-50/70 border border-blue-200/80 p-4 rounded-2xl">
+                <label class="block text-xs font-extrabold text-blue-900 mb-2">الأسعار اللي هتكتبها للأصناف في الفاتورة دي هي:</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="globalPriceMode" value="unit" checked onchange="updateLiveSummary()" class="peer hidden" />
+                    <div class="px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs text-center transition">
+                      سعر الصنف الواحد (يُضرب × العدد)
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="globalPriceMode" value="total" onchange="updateLiveSummary()" class="peer hidden" />
+                    <div class="px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs text-center transition">
+                      السعر الإجمالي للكمية كلها مباشرة
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Items List -->
+              <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-sm font-extrabold text-slate-800">أصناف الفاتورة</span>
+                    <span class="text-[11px] text-slate-400 block sm:inline sm:mr-1">(اختياري لو بتسجل حساب صنايعي فقط)</span>
+                  </div>
+                  <button type="button" onclick="addInvoiceItemRow()" class="text-xs bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 font-extrabold px-3.5 py-2 rounded-xl shadow-2xs transition">
+                    + إضافة صنف آخر
+                  </button>
+                </div>
+
+                <div id="invoiceRowsContainer" class="space-y-3"></div>
+              </div>
+
+              <!-- Optional Worker Fee inside Invoice -->
+              <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">👷</span>
+                    <div>
+                      <h4 class="text-sm font-extrabold text-indigo-950">حساب الصنايعي (اختياري)</h4>
+                      <p class="text-[11px] text-indigo-700/80">تقدر تضيفه مع الأصناف أو تسجله لوحده وتقفل الفاتورة</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم الصنايعي</label>
+                    <input type="text" id="invWorkerName" list="workersDatalist" placeholder="اختر من المسجلين أو اكتب اسمه..." oninput="updateLiveSummary()" class="saas-input text-sm bg-white" />
+                    <datalist id="workersDatalist"></datalist>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">قيمة حساب الصنايعي (ج.م)</label>
+                    <input type="number" step="0.01" min="0" id="invWorkerAmount" placeholder="0.00" oninput="updateLiveSummary()" class="saas-input text-sm bg-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3B. REGULAR EXPENSE SECTION -->
+            <div id="regularExpenseSection" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/80">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">بيان المصروف *</label>
+                <input type="text" id="regItemName" placeholder="مثال: نقل خامات / إكرامية" class="saas-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">المبلغ الإجمالي (ج.م) *</label>
+                <input type="number" step="0.01" min="0" id="regAmount" oninput="updateLiveSummary()" placeholder="0.00" class="saas-input" />
+              </div>
+            </div>
+
+            <!-- 4. Allocation -->
+            <div>
+              <label class="block text-sm font-extrabold text-slate-800 mb-2">تخصيص الحساب (لمن هذه الفاتورة؟) *</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="allocation" value="مينا" checked onchange="updateLiveSummary()" class="peer hidden" />
+                  <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 text-center transition">
+                    <div class="font-extrabold text-indigo-900 text-sm">شقة مينا فقط</div>
+                    <div class="text-[11px] text-slate-500">100% على مينا</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="allocation" value="جرجس" onchange="updateLiveSummary()" class="peer hidden" />
+                  <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-600 peer-checked:bg-sky-50/70 text-center transition">
+                    <div class="font-extrabold text-sky-900 text-sm">شقة جرجس فقط</div>
+                    <div class="text-[11px] text-slate-500">100% على جرجس</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="allocation" value="الاتنين" onchange="updateLiveSummary()" class="peer hidden" />
+                  <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 text-center transition">
+                    <div class="font-extrabold text-emerald-900 text-sm">الاتنين مع بعض</div>
+                    <div class="text-[11px] text-slate-500">تتقسم بالتساوي (50/50)</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Live Total Summary Card -->
+            <div class="bg-gradient-to-l from-blue-900 to-blue-800 text-white p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-lg shadow-blue-900/15">
+              <div>
+                <div class="text-xs text-blue-200 font-semibold">إجمالي الفاتورة النهائي</div>
+                <div class="text-2xl sm:text-3xl font-black mt-0.5" id="liveTotalDisplay">0.00 ج.م</div>
+              </div>
+              <div class="flex gap-6 text-sm bg-white/10 px-4 py-2.5 rounded-xl">
+                <div>
+                  <span class="text-blue-200 block text-[11px]">نصيب مينا:</span>
+                  <span class="font-extrabold text-base" id="liveMinaDisplay">0.00 ج.م</span>
+                </div>
+                <div class="border-r border-white/20 pr-6">
+                  <span class="text-blue-200 block text-[11px]">نصيب جرجس:</span>
+                  <span class="font-extrabold text-base" id="liveGergesDisplay">0.00 ج.م</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
+              <button type="button" onclick="switchTab('dashboard')" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">إلغاء</button>
+              <button type="submit" id="saveExpenseBtn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-200 transition">
+                ✓ حفظ وتقفيل الفاتورة
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: CATEGORIES ==================== -->
+      <section id="tab-categories" class="hidden max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Main Categories -->
+          <div class="saas-card p-6">
+            <div class="mb-4">
+              <h3 class="text-lg font-black text-slate-900">البنود الأساسية (الرئيسية)</h3>
+              <p class="text-xs text-slate-500">أضف البنود الأساسية مثل: محارة، نجارة، سباكة، كهرباء، نقاشة...</p>
+            </div>
+
+            <form onsubmit="addCategory(event, 'main')" class="flex gap-2 mb-5">
+              <input type="text" id="newMainCatInput" required placeholder="اسم البند الرئيسي..." class="saas-input" />
+              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 rounded-xl text-sm whitespace-nowrap transition">إضافة</button>
+            </form>
+
+            <div id="mainCategoriesList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+          </div>
+
+          <!-- Sub Categories -->
+          <div class="saas-card p-6">
+            <div class="mb-4">
+              <h3 class="text-lg font-black text-slate-900">البنود الفرعية</h3>
+              <p class="text-xs text-slate-500">أضف البنود الفرعية مثل: خامات، مصنعيات، نقل وتشوين...</p>
+            </div>
+
+            <form onsubmit="addCategory(event, 'sub')" class="flex gap-2 mb-5">
+              <input type="text" id="newSubCatInput" required placeholder="اسم البند الفرعي..." class="saas-input" />
+              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 rounded-xl text-sm whitespace-nowrap transition">إضافة</button>
+            </form>
+
+            <div id="subCategoriesList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: WORKERS (الصنايعية) ==================== -->
+      <section id="tab-workers" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Worker Form -->
+          <div class="saas-card p-6 lg:col-span-1 h-fit">
+            <h3 id="workerFormTitle" class="text-lg font-black text-slate-900 mb-1">إضافة صنايعي جديد</h3>
+            <p class="text-xs text-slate-500 mb-5">بيانات الصنايعي وتواريخ الشغل والنوت</p>
+
+            <form id="workerForm" onsubmit="submitWorker(event)" class="space-y-4">
+              <input type="hidden" id="editWorkerId" value="" />
+              
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم الصنايعي *</label>
+                <input type="text" id="workerName" required placeholder="مثال: الأسطى أحمد (محارة)" class="saas-input" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رقم التليفون</label>
+                <input type="tel" id="workerPhone" placeholder="010xxxxxxxx" class="saas-input" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">بداية الشغل</label>
+                  <input type="date" id="workerStart" class="saas-input text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">نهاية الشغل</label>
+                  <input type="date" id="workerEnd" class="saas-input text-xs" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات (نوت)</label>
+                <textarea id="workerNotes" rows="3" placeholder="تفاصيل الاتفاق أو ملاحظات..." class="saas-input"></textarea>
+              </div>
+
+              <div class="flex gap-2 pt-1">
+                <button type="submit" id="saveWorkerBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition">
+                  حفظ الصنايعي
+                </button>
+                <button type="button" id="cancelEditWorkerBtn" onclick="resetWorkerForm()" class="hidden px-4 py-3 rounded-xl border border-slate-300 text-slate-600 font-bold text-sm hover:bg-slate-50">
+                  إلغاء
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Workers Cards Grid -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-black text-slate-900">الصنايعية المسجلين (<span id="workersCount">0</span>)</h3>
+              <input type="text" id="workerSearch" oninput="renderWorkers()" placeholder="🔍 بحث بالاسم أو النوت..." class="saas-input max-w-xs text-xs py-2" />
+            </div>
+
+            <div id="workersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIG & STATE
+    // ==========================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzrm_Go4Xl0E7wYtD3qECLtUivho1arf6KKoig8CLk8m8pf36Ljmj-Gw8hoIrQpekdI8w/exec';
+
+    let state = {
+      activeUser: '',
+      mainCategories: [],
+      subCategories: [],
+      expenses: [],
+      workers: []
+    };
+
+    let barChartInstance = null;
+    let doughnutChartInstance = null;
+
+    const TAB_TITLES = {
+      'dashboard': 'لوحة التحكم والتحليلات',
+      'add-expense': 'تسجيل فاتورة أو مصروف',
+      'categories': 'إدارة البنود الأساسية والفرعية',
+      'workers': 'سجل الصنايعية والمتابعة'
+    };
+
+    // ==========================================
+    // INITIALIZATION & NAVIGATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('expDate').valueAsDate = new Date();
+      addInvoiceItemRow();
+      loadAllData(false);
+    });
+
+    function selectActiveUser(userName) {
+      state.activeUser = userName;
+      document.querySelectorAll('.activeUserText').forEach(el => el.textContent = userName);
+      document.getElementById('sidebarUserAvatar').textContent = userName.charAt(0);
+      document.getElementById('userGateModal').classList.add('hidden');
+      showToast(`أهلاً يا ${userName} 👋 تم تفعيل حسابك`);
+    }
+
+    function openUserModal() {
+      document.getElementById('userGateModal').classList.remove('hidden');
+    }
+
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const arrow = document.getElementById('collapseArrowIcon');
+      sidebar.classList.toggle('sidebar-collapsed');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('translate-x-full');
+      document.getElementById('mobileBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('translate-x-full');
+      document.getElementById('mobileBackdrop').classList.add('hidden');
+    }
+
+    function switchTab(tabId) {
+      ['dashboard', 'add-expense', 'categories', 'workers'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.add('hidden');
+      });
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.getElementById('pageHeaderTitle').textContent = TAB_TITLES[tabId] || '';
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      closeMobileSidebar();
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const content = document.getElementById('toastContent');
+      content.className = `${isError ? 'bg-red-600' : 'bg-slate-900'} text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2.5`;
+      content.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // ==========================================
+    // API SYNC
+    // ==========================================
+    async function loadAllData(showNotification = false) {
+      const syncIcon = document.getElementById('syncIcon');
+      syncIcon.classList.add('animate-spin', 'text-blue-600');
+      
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        
+        if (data.status === 'success') {
+          state.mainCategories = data.mainCategories || [];
+          state.subCategories = data.subCategories || [];
+          state.expenses = data.expenses || [];
+          state.workers = data.workers || [];
+
+          populateDropdowns();
+          renderCategoriesLists();
+          renderDashboard();
+          renderWorkers();
+
+          if (showNotification) showToast('تم تحديث البيانات بنجاح ✓');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('تعذر الاتصال بالشيت، تأكد من الإنترنت', true);
+      } finally {
+        syncIcon.classList.remove('animate-spin', 'text-blue-600');
+      }
+    }
+
+    async function postToSheet(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // ==========================================
+    // CATEGORIES & DATALISTS
+    // ==========================================
+    function populateDropdowns() {
+      const expMain = document.getElementById('expMainCat');
+      const filterMain = document.getElementById('filterMainCat');
+      const expSub = document.getElementById('expSubCat');
+      const filterSub = document.getElementById('filterSubCat');
+      const workersDatalist = document.getElementById('workersDatalist');
+
+      const curExpMain = expMain.value;
+      const curFilterMain = filterMain.value;
+      const curExpSub = expSub.value;
+      const curFilterSub = filterSub.value;
+
+      expMain.innerHTML = '<option value="">-- اختر البند الرئيسي --</option>';
+      filterMain.innerHTML = '<option value="ALL">كل البنود الرئيسية</option>';
+      state.mainCategories.forEach(c => {
+        expMain.innerHTML += `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`;
+        filterMain.innerHTML += `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`;
+      });
+
+      expSub.innerHTML = '<option value="">-- اختر البند الفرعي --</option>';
+      filterSub.innerHTML = '<option value="ALL">كل البنود الفرعية</option>';
+      state.subCategories.forEach(c => {
+        expSub.innerHTML += `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`;
+        filterSub.innerHTML += `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`;
+      });
+
+      workersDatalist.innerHTML = state.workers.map(w => `<option value="${escapeHtml(w.Name)}">`).join('');
+
+      expMain.value = curExpMain;
+      filterMain.value = curFilterMain || 'ALL';
+      expSub.value = curExpSub;
+      filterSub.value = curFilterSub || 'ALL';
+    }
+
+    function renderCategoriesLists() {
+      const mainList = document.getElementById('mainCategoriesList');
+      const subList = document.getElementById('subCategoriesList');
+
+      mainList.innerHTML = state.mainCategories.length === 0
+        ? '<p class="text-sm text-slate-400 text-center py-6">لا توجد بنود رئيسية مضافة بعد</p>'
+        : state.mainCategories.map(c => `
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div>
+              <span class="font-extrabold text-slate-800 text-sm">${escapeHtml(c.Name)}</span>
+              <span class="text-[11px] text-slate-400 mr-2">بواسطة ${escapeHtml(c.Created_By || '')}</span>
+            </div>
+            <button onclick="deleteCategory('${c.ID}', 'main')" class="text-red-500 hover:bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold transition">حذف</button>
+          </div>
+        `).join('');
+
+      subList.innerHTML = state.subCategories.length === 0
+        ? '<p class="text-sm text-slate-400 text-center py-6">لا توجد بنود فرعية مضافة بعد</p>'
+        : state.subCategories.map(c => `
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div>
+              <span class="font-extrabold text-slate-800 text-sm">${escapeHtml(c.Name)}</span>
+              <span class="text-[11px] text-slate-400 mr-2">بواسطة ${escapeHtml(c.Created_By || '')}</span>
+            </div>
+            <button onclick="deleteCategory('${c.ID}', 'sub')" class="text-red-500 hover:bg-red-50 px-2.5 py-1 rounded-lg text-xs font-bold transition">حذف</button>
+          </div>
+        `).join('');
+    }
+
+    async function addCategory(e, type) {
+      e.preventDefault();
+      if (!state.activeUser) return openUserModal();
+
+      const input = document.getElementById(type === 'main' ? 'newMainCatInput' : 'newSubCatInput');
+      const name = input.value.trim();
+      if (!name) return;
+
+      input.disabled = true;
+      showToast('جاري الإضافة...');
+
+      try {
+        const res = await postToSheet({
+          action: type === 'main' ? 'addMainCategory' : 'addSubCategory',
+          name,
+          addedBy: state.activeUser
+        });
+        if (res.status === 'success') {
+          input.value = '';
+          await loadAllData(false);
+          showToast(`تم إضافة "${name}" بنجاح ✓`);
+        }
+      } catch (err) {
+        showToast('تعذر الإضافة', true);
+      } finally {
+        input.disabled = false;
+        input.focus();
+      }
+    }
+
+    async function deleteCategory(id, type) {
+      if (!confirm('هل أنت متأكد من حذف هذا البند؟')) return;
+      showToast('جاري الحذف...');
+      try {
+        await postToSheet({
+          action: type === 'main' ? 'deleteMainCategory' : 'deleteSubCategory',
+          id
+        });
+        await loadAllData(false);
+        showToast('تم الحذف بنجاح');
+      } catch (err) {
+        showToast('حدث خطأ أثناء الحذف', true);
+      }
+    }
+
+    // ==========================================
+    // INVOICE & EXPENSE LOGIC (WITH OPTIONAL WORKER FEE)
+    // ==========================================
+    function toggleExpenseTypeUI() {
+      const type = document.querySelector('input[name="expenseType"]:checked').value;
+      const invoiceSec = document.getElementById('invoiceItemsSection');
+      const regularSec = document.getElementById('regularExpenseSection');
+
+      if (type === 'فاتورة') {
+        invoiceSec.classList.remove('hidden');
+        regularSec.classList.add('hidden');
+      } else {
+        invoiceSec.classList.add('hidden');
+        regularSec.classList.remove('hidden');
+      }
+      updateLiveSummary();
+    }
+
+    function addInvoiceItemRow() {
+      const container = document.getElementById('invoiceRowsContainer');
+      const rowId = 'row_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+      const rowHTML = `
+        <div id="${rowId}" class="invoice-item-row bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-2xs space-y-2.5">
+          <div class="grid grid-cols-12 gap-2.5 items-end">
+            <div class="col-span-12 sm:col-span-6">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم الصنف</label>
+              <input type="text" class="item-name saas-input text-xs" placeholder="مثال: شيكارة أسمنت / سلك 3 مم" oninput="updateLiveSummary()" />
+            </div>
+
+            <div class="col-span-5 sm:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">العدد</label>
+              <input type="number" step="0.01" min="0.01" value="1" class="item-qty saas-input text-xs" oninput="updateLiveSummary()" />
+            </div>
+
+            <div class="col-span-7 sm:col-span-4">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">السعر (ج.م)</label>
+              <input type="number" step="0.01" min="0" placeholder="0.00" class="item-price saas-input text-xs" oninput="updateLiveSummary()" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+            <span class="text-slate-500">إجمالي الصنف: <strong class="item-row-total text-blue-700">0.00 ج.م</strong> <span class="item-unit-hint text-[11px] text-slate-400"></span></span>
+            <button type="button" onclick="removeInvoiceItemRow('${rowId}')" class="text-red-500 hover:underline font-bold">حذف</button>
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', rowHTML);
+    }
+
+    function removeInvoiceItemRow(rowId) {
+      document.getElementById(rowId).remove();
+      updateLiveSummary();
+    }
+
+    function calculateFormItems() {
+      const type = document.querySelector('input[name="expenseType"]:checked').value;
+      const globalMode = document.querySelector('input[name="globalPriceMode"]:checked').value;
+      let items = [];
+      let grandTotal = 0;
+
+      if (type === 'فاتورة') {
+        // 1. Collect Material/Product Items (if filled)
+        document.querySelectorAll('.invoice-item-row').forEach(row => {
+          const name = row.querySelector('.item-name').value.trim();
+          const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+          const enteredPrice = parseFloat(row.querySelector('.item-price').value) || 0;
+
+          let unitPrice = 0;
+          let totalAmount = 0;
+
+          if (globalMode === 'unit') {
+            unitPrice = enteredPrice;
+            totalAmount = qty * enteredPrice;
+          } else {
+            totalAmount = enteredPrice;
+            unitPrice = qty > 0 ? (enteredPrice / qty) : enteredPrice;
+          }
+
+          row.querySelector('.item-row-total').textContent = formatMoney(totalAmount);
+          row.querySelector('.item-unit-hint').textContent = (globalMode === 'total' && qty > 1 && totalAmount > 0)
+            ? `(سعر الواحدة: ${formatMoney(unitPrice)})`
+            : '';
+
+          if (name && totalAmount > 0) {
+            grandTotal += totalAmount;
+            items.push({
+              itemName: name,
+              quantity: qty,
+              unitPrice: Number(unitPrice.toFixed(2)),
+              totalAmount: Number(totalAmount.toFixed(2))
+            });
+          }
+        });
+
+        // 2. Collect Optional Worker Fee (حساب الصنايعي)
+        const workerName = document.getElementById('invWorkerName').value.trim();
+        const workerAmount = parseFloat(document.getElementById('invWorkerAmount').value) || 0;
+
+        if (workerAmount > 0) {
+          const label = workerName ? `حساب صنايعي: ${workerName}` : 'حساب صنايعي';
+          grandTotal += workerAmount;
+          items.push({
+            itemName: label,
+            quantity: 1,
+            unitPrice: Number(workerAmount.toFixed(2)),
+            totalAmount: Number(workerAmount.toFixed(2))
+          });
+        }
+
+      } else {
+        const name = document.getElementById('regItemName').value.trim();
+        const amount = parseFloat(document.getElementById('regAmount').value) || 0;
+        if (name && amount > 0) {
+          grandTotal = amount;
+          items.push({
+            itemName: name,
+            quantity: 1,
+            unitPrice: amount,
+            totalAmount: amount
+          });
+        }
+      }
+
+      return { type, items, grandTotal };
+    }
+
+    function updateLiveSummary() {
+      const { grandTotal } = calculateFormItems();
+      const allocation = document.querySelector('input[name="allocation"]:checked').value;
+
+      let minaShare = 0;
+      let gergesShare = 0;
+
+      if (allocation === 'مينا') {
+        minaShare = grandTotal;
+      } else if (allocation === 'جرجس') {
+        gergesShare = grandTotal;
+      } else {
+        minaShare = grandTotal / 2;
+        gergesShare = grandTotal / 2;
+      }
+
+      document.getElementById('liveTotalDisplay').textContent = formatMoney(grandTotal);
+      document.getElementById('liveMinaDisplay').textContent = formatMoney(minaShare);
+      document.getElementById('liveGergesDisplay').textContent = formatMoney(gergesShare);
+    }
+
+    async function submitExpense(e) {
+      e.preventDefault();
+      if (!state.activeUser) return openUserModal();
+
+      const mainCategory = document.getElementById('expMainCat').value;
+      const subCategory = document.getElementById('expSubCat').value;
+      const purchaseDate = document.getElementById('expDate').value;
+      const allocation = document.querySelector('input[name="allocation"]:checked').value;
+      const { type, items, grandTotal } = calculateFormItems();
+
+      if (!mainCategory || !subCategory) {
+        return showToast('برجاء اختيار البند الرئيسي والفرعي أولاً', true);
+      }
+
+      if (items.length === 0 || grandTotal <= 0) {
+        return showToast('أضف صنف واحد على الأقل أو اكتب قيمة حساب الصنايعي', true);
+      }
+
+      const btn = document.getElementById('saveExpenseBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ في الشيت...';
+
+      try {
+        const res = await postToSheet({
+          action: 'addExpense',
+          type,
+          mainCategory,
+          subCategory,
+          items,
+          allocation,
+          purchaseDate,
+          addedBy: state.activeUser
+        });
+
+        if (res.status === 'success') {
+          showToast('تم حفظ وتقفيل الفاتورة بنجاح ✓');
+          
+          // Reset Form
+          document.getElementById('regItemName').value = '';
+          document.getElementById('regAmount').value = '';
+          document.getElementById('invWorkerName').value = '';
+          document.getElementById('invWorkerAmount').value = '';
+          document.getElementById('invoiceRowsContainer').innerHTML = '';
+          addInvoiceItemRow();
+          updateLiveSummary();
+
+          await loadAllData(false);
+          switchTab('dashboard');
+        } else {
+          showToast('حدث خطأ: ' + res.message, true);
+        }
+      } catch (err) {
+        showToast('فشل الاتصال بالسيرفر', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✓ حفظ وتقفيل الفاتورة';
+      }
+    }
+
+    async function deleteExpense(id) {
+      if (!confirm('هل تريد حذف هذه الحركة نهائياً؟')) return;
+      showToast('جاري الحذف...');
+      try {
+        await postToSheet({ action: 'deleteExpense', id });
+        await loadAllData(false);
+        showToast('تم الحذف بنجاح');
+      } catch (err) {
+        showToast('تعذر الحذف', true);
+      }
+    }
+
+    // ==========================================
+    // DASHBOARD & CHARTS RENDERING
+    // ==========================================
+    function renderDashboard() {
+      const expenses = state.expenses;
+
+      let totalAll = 0;
+      let minaDirect = 0, minaShared = 0;
+      let gergesDirect = 0, gergesShared = 0;
+      let totalShared = 0;
+      const categoryTotals = {};
+
+      expenses.forEach(exp => {
+        const amt = parseFloat(exp.Total_Amount) || 0;
+        const mShare = parseFloat(exp.Mina_Share) || 0;
+        const gShare = parseFloat(exp.Gerges_Share) || 0;
+        const alloc = exp.Allocation;
+        const mainCat = exp.Main_Category || 'غير مصنف';
+
+        totalAll += amt;
+
+        if (alloc === 'مينا') minaDirect += amt;
+        else if (alloc === 'جرجس') gergesDirect += amt;
+        else if (alloc === 'الاتنين') {
+          totalShared += amt;
+          minaShared += mShare;
+          gergesShared += gShare;
+        }
+
+        if (!categoryTotals[mainCat]) {
+          categoryTotals[mainCat] = { total: 0, mina: 0, gerges: 0 };
+        }
+        categoryTotals[mainCat].total += amt;
+        categoryTotals[mainCat].mina += mShare;
+        categoryTotals[mainCat].gerges += gShare;
+      });
+
+      const totalMina = minaDirect + minaShared;
+      const totalGerges = gergesDirect + gergesShared;
+
+      const minaPct = totalAll > 0 ? Math.round((totalMina / totalAll) * 100) : 0;
+      const gergesPct = totalAll > 0 ? Math.round((totalGerges / totalAll) * 100) : 0;
+      const sharedPct = totalAll > 0 ? Math.round((totalShared / totalAll) * 100) : 0;
+
+      // Update KPI Cards
+      document.getElementById('kpiTotalAll').textContent = formatMoney(totalAll);
+      document.getElementById('kpiCountAll').textContent = `${expenses.length} حركة مسجلة`;
+
+      document.getElementById('kpiTotalMina').textContent = formatMoney(totalMina);
+      document.getElementById('kpiMinaPct').textContent = `↗ ${minaPct}%`;
+      document.getElementById('kpiMinaBreakdown').textContent = `خاص: ${formatNumber(minaDirect)} | مشترك: ${formatNumber(minaShared)}`;
+
+      document.getElementById('kpiTotalGerges').textContent = formatMoney(totalGerges);
+      document.getElementById('kpiGergesPct').textContent = `↗ ${gergesPct}%`;
+      document.getElementById('kpiGergesBreakdown').textContent = `خاص: ${formatNumber(gergesDirect)} | مشترك: ${formatNumber(gergesShared)}`;
+
+      document.getElementById('kpiTotalShared').textContent = formatMoney(totalShared);
+      document.getElementById('kpiSharedPct').textContent = `⇄ ${sharedPct}%`;
+      document.getElementById('kpiSharedHalf').textContent = `لكل شقة: ${formatMoney(totalShared / 2)}`;
+
+      document.getElementById('chartMinaLabel').textContent = formatMoney(totalMina);
+      document.getElementById('chartGergesLabel').textContent = formatMoney(totalGerges);
+
+      // Update Charts
+      updateCharts(categoryTotals, totalMina, totalGerges);
+
+      // Filter & Render List
+      const fAlloc = document.getElementById('filterAllocation').value;
+      const fMain = document.getElementById('filterMainCat').value;
+      const fSub = document.getElementById('filterSubCat').value;
+      const fSearch = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+      const filtered = expenses.filter(exp => {
+        if (fAlloc !== 'ALL' && exp.Allocation !== fAlloc) return false;
+        if (fMain !== 'ALL' && exp.Main_Category !== fMain) return false;
+        if (fSub !== 'ALL' && exp.Sub_Category !== fSub) return false;
+        if (fSearch && !(exp.Item_Name || '').toLowerCase().includes(fSearch)) return false;
+        return true;
+      }).reverse();
+
+      const tbody = document.getElementById('expensesTableBody');
+      const mobileCards = document.getElementById('expensesMobileCards');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-10 text-slate-400">لا توجد حركات مطابقة</td></tr>';
+        mobileCards.innerHTML = '<div class="text-center py-8 text-slate-400 text-sm">لا توجد حركات مطابقة</div>';
+        return;
+      }
+
+      // Desktop Rows
+      tbody.innerHTML = filtered.map(exp => {
+        const cleanDate = formatDateOnly(exp.Purchase_Date);
+        const isInvoice = exp.Type === 'فاتورة';
+        const isWorkerFee = (exp.Item_Name || '').startsWith('حساب صنايعي');
+        const qtyInfo = (isInvoice && !isWorkerFee && Number(exp.Quantity) > 1)
+          ? `<span class="block text-[11px] text-slate-400">العدد: ${exp.Quantity} × ${formatNumber(exp.Unit_Price)} ج.م</span>`
+          : '';
+
+        let allocBadge = '';
+        if (exp.Allocation === 'مينا') {
+          allocBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">شقة مينا</span>`;
+        } else if (exp.Allocation === 'جرجس') {
+          allocBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700">شقة جرجس</span>`;
+        } else {
+          allocBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">الاتنين (${formatNumber(exp.Mina_Share)})</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-3 text-xs text-slate-500 whitespace-nowrap">${cleanDate}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isInvoice ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700'}">
+                ${escapeHtml(exp.Type)}
+              </span>
+            </td>
+            <td class="py-3.5 px-3 text-xs">
+              <div class="font-extrabold text-slate-800">${escapeHtml(exp.Main_Category)}</div>
+              <div class="text-slate-400">${escapeHtml(exp.Sub_Category)}</div>
+            </td>
+            <td class="py-3.5 px-3 text-xs font-bold ${isWorkerFee ? 'text-indigo-700' : 'text-slate-800'}">
+              ${isWorkerFee ? '👷 ' : ''}${escapeHtml(exp.Item_Name)}
+              ${qtyInfo}
+            </td>
+            <td class="py-3.5 px-3 text-xs font-black text-slate-900 whitespace-nowrap">${formatMoney(exp.Total_Amount)}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${allocBadge}</td>
+            <td class="py-3.5 px-3 text-xs text-slate-500">${escapeHtml(exp.Added_By || '')}</td>
+            <td class="py-3.5 px-2 text-center">
+              <button onclick="deleteExpense('${exp.ID}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg transition">
+                <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile Cards
+      mobileCards.innerHTML = filtered.map(exp => {
+        const cleanDate = formatDateOnly(exp.Purchase_Date);
+        const isInvoice = exp.Type === 'فاتورة';
+        const isWorkerFee = (exp.Item_Name || '').startsWith('حساب صنايعي');
+
+        let allocBadge = '';
+        if (exp.Allocation === 'مينا') {
+          allocBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">شقة مينا</span>`;
+        } else if (exp.Allocation === 'جرجس') {
+          allocBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700">شقة جرجس</span>`;
+        } else {
+          allocBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">الاتنين (${formatNumber(exp.Mina_Share)} لكل شقة)</span>`;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-blue-600">${escapeHtml(exp.Main_Category)} • ${escapeHtml(exp.Sub_Category)}</span>
+                <h4 class="font-extrabold text-slate-900 text-sm mt-0.5">${isWorkerFee ? '👷 ' : ''}${escapeHtml(exp.Item_Name)}</h4>
+              </div>
+              <div class="text-left">
+                <div class="font-black text-slate-900 text-base">${formatMoney(exp.Total_Amount)}</div>
+                <span class="text-[10px] text-slate-400">${cleanDate}</span>
+              </div>
+            </div>
+
+            ${(isInvoice && !isWorkerFee && Number(exp.Quantity) > 1) ? `
+              <div class="text-xs text-slate-500">الكمية: ${exp.Quantity} × ${formatNumber(exp.Unit_Price)} ج.م</div>
+            ` : ''}
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+              <div class="flex items-center gap-2">
+                ${allocBadge}
+                <span class="text-[11px] text-slate-400">بواسطة ${escapeHtml(exp.Added_By || '')}</span>
+              </div>
+              <button onclick="deleteExpense('${exp.ID}')" class="text-red-500 text-xs font-bold px-2 py-1 rounded-lg hover:bg-red-50">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCharts(categoryTotals, totalMina, totalGerges) {
+      Chart.defaults.font.family = 'Cairo, sans-serif';
+
+      // 1. Bar Chart
+      const barCtx = document.getElementById('categoriesBarChart').getContext('2d');
+      const labels = Object.keys(categoryTotals);
+      const minaData = labels.map(l => categoryTotals[l].mina);
+      const gergesData = labels.map(l => categoryTotals[l].gerges);
+
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: labels.length ? labels : ['لا توجد بيانات'],
+          datasets: [
+            {
+              label: 'شقة مينا',
+              data: minaData.length ? minaData : [0],
+              backgroundColor: '#2563eb',
+              borderRadius: 6
+            },
+            {
+              label: 'شقة جرجس',
+              data: gergesData.length ? gergesData : [0],
+              backgroundColor: '#38bdf8',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' } }
+          }
+        }
+      });
+
+      // 2. Doughnut Chart
+      const doughnutCtx = document.getElementById('apartmentsDoughnutChart').getContext('2d');
+      if (doughnutChartInstance) doughnutChartInstance.destroy();
+
+      const hasData = (totalMina + totalGerges) > 0;
+      doughnutChartInstance = new Chart(doughnutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['شقة مينا', 'شقة جرجس'],
+          datasets: [{
+            data: hasData ? [totalMina, totalGerges] : [1, 1],
+            backgroundColor: hasData ? ['#2563eb', '#38bdf8'] : ['#e2e8f0', '#cbd5e1'],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: hasData }
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // WORKERS MANAGEMENT
+    // ==========================================
+    function renderWorkers() {
+      const search = document.getElementById('workerSearch').value.trim().toLowerCase();
+      const filtered = state.workers.filter(w => {
+        if (!search) return true;
+        return (w.Name || '').toLowerCase().includes(search) ||
+               (w.Notes || '').toLowerCase().includes(search) ||
+               (w.Phone || '').includes(search);
+      }).reverse();
+
+      document.getElementById('workersCount').textContent = filtered.length;
+      const grid = document.getElementById('workersGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="saas-card p-8 text-center text-slate-400 col-span-full text-sm">لا يوجد صنايعية مسجلين</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const start = formatDateOnly(w.Start_Date) || 'غير محدد';
+        const end = formatDateOnly(w.End_Date) || 'مستمر';
+        const phoneClean = (w.Phone || '').toString().replace(/\s+/g, '');
+
+        return `
+          <div class="saas-card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(w.Name)}</h4>
+                  <span class="text-[11px] text-slate-400">أضافه: ${escapeHtml(w.Added_By || '')}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick='editWorker(${JSON.stringify(w).replace(/'/g, "&#39;")})' class="px-2.5 py-1 text-blue-600 hover:bg-blue-50 rounded-lg text-xs font-bold">تعديل</button>
+                  <button onclick="deleteWorker('${w.ID}')" class="px-2.5 py-1 text-red-500 hover:bg-red-50 rounded-lg text-xs font-bold">حذف</button>
+                </div>
+              </div>
+
+              ${phoneClean ? `
+                <div class="mt-3 flex items-center gap-2">
+                  <a href="tel:${phoneClean}" class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                    📞 ${escapeHtml(phoneClean)}
+                  </a>
+                  <a href="https://wa.me/2${phoneClean.startsWith('0') ? phoneClean : ''}" target="_blank" class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                    واتساب
+                  </a>
+                </div>
+              ` : ''}
+
+              <div class="mt-3 grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
+                <div>
+                  <span class="text-slate-400 block text-[10px]">بداية الشغل</span>
+                  <span class="font-bold text-slate-700">${start}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block text-[10px]">نهاية الشغل</span>
+                  <span class="font-bold text-slate-700">${end}</span>
+                </div>
+              </div>
+
+              ${w.Notes ? `
+                <div class="mt-3 text-xs text-slate-600 bg-amber-50/70 border border-amber-100 p-3 rounded-xl">
+                  <strong class="text-amber-800">نوت:</strong> ${escapeHtml(w.Notes)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitWorker(e) {
+      e.preventDefault();
+      if (!state.activeUser) return openUserModal();
+
+      const id = document.getElementById('editWorkerId').value;
+      const name = document.getElementById('workerName').value.trim();
+      const phone = document.getElementById('workerPhone').value.trim();
+      const startDate = document.getElementById('workerStart').value;
+      const endDate = document.getElementById('workerEnd').value;
+      const notes = document.getElementById('workerNotes').value.trim();
+
+      if (!name) return;
+
+      const btn = document.getElementById('saveWorkerBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      try {
+        const res = await postToSheet({
+          action: id ? 'updateWorker' : 'addWorker',
+          id,
+          name,
+          phone,
+          startDate,
+          endDate,
+          notes,
+          addedBy: state.activeUser
+        });
+
+        if (res.status === 'success') {
+          resetWorkerForm();
+          await loadAllData(false);
+          showToast(id ? 'تم تحديث بيانات الصنايعي ✓' : 'تم إضافة الصنايعي بنجاح ✓');
+        }
+      } catch (err) {
+        showToast('حدث خطأ أثناء الحفظ', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'حفظ الصنايعي';
+      }
+    }
+
+    function editWorker(w) {
+      document.getElementById('editWorkerId').value = w.ID;
+      document.getElementById('workerName').value = w.Name || '';
+      document.getElementById('workerPhone').value = w.Phone || '';
+      document.getElementById('workerStart').value = formatDateForInput(w.Start_Date);
+      document.getElementById('workerEnd').value = formatDateForInput(w.End_Date);
+      document.getElementById('workerNotes').value = w.Notes || '';
+
+      document.getElementById('workerFormTitle').textContent = 'تعديل بيانات الصنايعي';
+      document.getElementById('saveWorkerBtn').textContent = 'تحديث البيانات';
+      document.getElementById('cancelEditWorkerBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetWorkerForm() {
+      document.getElementById('editWorkerId').value = '';
+      document.getElementById('workerForm').reset();
+      document.getElementById('workerFormTitle').textContent = 'إضافة صنايعي جديد';
+      document.getElementById('saveWorkerBtn').textContent = 'حفظ الصنايعي';
+      document.getElementById('cancelEditWorkerBtn').classList.add('hidden');
+    }
+
+    async function deleteWorker(id) {
+      if (!confirm('هل تريد حذف هذا الصنايعي؟')) return;
+      showToast('جاري الحذف...');
+      try {
+        await postToSheet({ action: 'deleteWorker', id });
+        await loadAllData(false);
+        showToast('تم الحذف بنجاح');
+      } catch (err) {
+        showToast('تعذر الحذف', true);
+      }
+    }
+
+    // ==========================================
+    // HELPERS
+    // ==========================================
+    function formatMoney(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ج.م';
+    }
+
+    function formatNumber(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function formatDateOnly(val) {
+      if (!val) return '';
+      const str = String(val);
+      if (str.includes('T')) return str.split('T')[0];
+      return str;
+    }
+
+    function formatDateForInput(val) {
+      if (!val) return '';
+      const str = String(val);
+      if (str.includes('T')) return str.split('T')[0];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return d.toISOString().split('T')[0];
+      return '';
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
