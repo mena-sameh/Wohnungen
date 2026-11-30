@@ -111,6 +111,30 @@
     </div>
   </div>
 
+  <!-- ==================== CATEGORY DETAILS POPUP MODAL ==================== -->
+  <div id="categoryDetailsModal" onclick="if(event.target === this) closeCategoryModal()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div>
+          <h3 id="modalCategoryTitle" class="text-base sm:text-lg font-black text-slate-900">تفاصيل البند</h3>
+          <p class="text-[11px] text-slate-500">نسبة استحواذ كل عنصر وتفاصيل الحساب بين مينا وجرجس</p>
+        </div>
+        <button onclick="closeCategoryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalCategoryBody" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button onclick="closeCategoryModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed top-4 left-4 right-4 sm:right-auto sm:min-w-[280px] z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
     <div id="toastContent" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2"></div>
@@ -138,6 +162,11 @@
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="sb-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 text-xs font-bold transition">
           <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
           <span class="sb-hide whitespace-nowrap">لوحة التحكم</span>
+        </button>
+
+        <button onclick="switchTab('invoices')" data-tab="invoices" class="sb-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 text-xs font-bold transition">
+          <svg class="w-5 h-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="sb-hide whitespace-nowrap">الفواتير</span>
         </button>
 
         <button onclick="openNewExpenseForm()" data-tab="add-expense" class="sb-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 text-xs font-bold transition">
@@ -277,14 +306,17 @@
           </div>
         </div>
 
-        <!-- Transactions Feed -->
+        <!-- Recent Transactions Feed -->
         <div class="saas-panel p-4 sm:p-5">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-extrabold text-slate-900 text-sm">سجل الحركات والفواتير</h3>
-            <button onclick="openNewExpenseForm()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-              <span>حركة جديدة</span>
-            </button>
+            <h3 class="font-extrabold text-slate-900 text-sm">أحدث الحركات والفواتير</h3>
+            <div class="flex items-center gap-2">
+              <button onclick="switchTab('invoices')" class="text-xs font-bold text-blue-600 hover:underline">عرض كل الفواتير</button>
+              <button onclick="openNewExpenseForm()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                <span>جديد</span>
+              </button>
+            </div>
           </div>
 
           <!-- 2x2 Filters -->
@@ -330,6 +362,53 @@
 
           <!-- Mobile Compact Feed -->
           <div id="expensesMobileCards" class="md:hidden divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: INVOICES PAGE (صفحة الفواتير المستقلة) ==================== -->
+      <section id="tab-invoices" class="hidden space-y-4">
+        <div class="saas-panel p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-slate-900">سجل الفواتير والمصروفات</h2>
+              <p class="text-[11px] text-slate-500">إدارة وتعديل أي فاتورة مسجلة (التاريخ، الأصناف، الأسعار، أو التخصيص)</p>
+            </div>
+            <button onclick="openNewExpenseForm()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+              <span>فاتورة جديدة</span>
+            </button>
+          </div>
+
+          <!-- Invoices Filters -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <select id="invFilterType" onchange="renderInvoicesPage()" class="saas-input text-xs py-2">
+              <option value="ALL">كل الأنواع (فواتير + عادية)</option>
+              <option value="فاتورة">الفواتير فقط</option>
+              <option value="مصاريف عادية">مصاريف عادية فقط</option>
+            </select>
+
+            <select id="invFilterAlloc" onchange="renderInvoicesPage()" class="saas-input text-xs py-2">
+              <option value="ALL">كل الشقق</option>
+              <option value="مينا">شقة مينا</option>
+              <option value="جرجس">شقة جرجس</option>
+              <option value="الاتنين">المشترك (الاتنين)</option>
+            </select>
+
+            <select id="invFilterMain" onchange="renderInvoicesPage()" class="saas-input text-xs py-2">
+              <option value="ALL">كل البنود الرئيسية</option>
+            </select>
+
+            <div class="relative">
+              <input type="text" id="invFilterSearch" oninput="renderInvoicesPage()" placeholder="بحث في الفواتير..." class="saas-input text-xs py-2 pr-7" />
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Summary Strip for Filtered Invoices -->
+          <div id="invoicesPageSummary" class="flex flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-blue-100 px-3.5 py-2.5 rounded-xl text-xs"></div>
+
+          <!-- Invoices Grid Cards (Works seamlessly on Mobile & Desktop) -->
+          <div id="invoicesListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
       </section>
 
@@ -464,7 +543,7 @@
               </div>
             </div>
 
-            <!-- 4B. REGULAR EXPENSE SECTION (Supports Multiple Rows) -->
+            <!-- 4B. REGULAR EXPENSE SECTION -->
             <div id="regularExpenseSection" class="hidden bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-slate-800">بنود المصاريف العادية</span>
@@ -559,22 +638,14 @@
           <div id="subCategoryReportGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- 2. Dedicated Report per Single Main Category (% share of each item inside that category) -->
-        <div class="saas-panel p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
-              <h3 class="font-extrabold text-slate-900 text-sm">تقرير تفصيلي لبند واحد (نسبة % كل صنف داخل البند)</h3>
-              <p class="text-[11px] text-slate-400">اختر البند الرئيسي لعرض تفاصيله ونسبة استحواذ كل عنصر من إجمالي البند</p>
-            </div>
-            <select id="singleCategoryReportSelect" onchange="renderSingleCategoryReport()" class="saas-input max-w-[200px] text-xs font-bold bg-blue-50/50 border-blue-200 text-blue-900"></select>
-          </div>
-
-          <div id="singleCategoryReportContainer"></div>
-        </div>
-
-        <!-- 3. Detailed Main Category Matrix Table -->
+        <!-- 2. Main Category Matrix Table (Clicking a row opens POPUP MODAL!) -->
         <div class="saas-panel p-4 sm:p-5">
-          <h3 class="font-extrabold text-slate-900 text-sm mb-3">جدول مقارنة البنود الرئيسية</h3>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm">جدول مقارنة البنود الرئيسية</h3>
+              <p class="text-[11px] text-slate-400">اضغط على أي بند لعرض نافذة التفاصيل الكاملة ونسب الاستحواذ (%)</p>
+            </div>
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead>
@@ -590,6 +661,12 @@
               <tbody id="detailedReportTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+        </div>
+
+        <!-- 3. Full Cards per Main Category (كهرباء، سباكة، محارة... وتحت كل بند أصنافه كاملة زي الأول) -->
+        <div class="space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 text-sm px-1">تفاصيل كل بند بالكامل (الأصناف والمصنعيات)</h3>
+          <div id="categoryDetailedCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
       </section>
@@ -682,11 +759,11 @@
       <span class="text-[10px] font-bold mt-0.5">الرئيسية</span>
     </button>
 
-    <button onclick="switchTab('reports')" data-tab="reports" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+    <button onclick="switchTab('invoices')" data-tab="invoices" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
       <div class="mob-icon-wrap p-1.5 rounded-xl transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
       </div>
-      <span class="text-[10px] font-bold mt-0.5">التقارير</span>
+      <span class="text-[10px] font-bold mt-0.5">الفواتير</span>
     </button>
 
     <button onclick="openNewExpenseForm()" data-tab="add-expense" class="mob-nav-btn flex flex-col items-center justify-center -mt-4">
@@ -696,11 +773,11 @@
       <span class="text-[10px] font-extrabold text-blue-600 mt-1">إضافة</span>
     </button>
 
-    <button onclick="switchTab('categories')" data-tab="categories" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+    <button onclick="switchTab('reports')" data-tab="reports" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
       <div class="mob-icon-wrap p-1.5 rounded-xl transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
       </div>
-      <span class="text-[10px] font-bold mt-0.5">البنود</span>
+      <span class="text-[10px] font-bold mt-0.5">التقارير</span>
     </button>
 
     <button onclick="switchTab('workers')" data-tab="workers" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
@@ -727,6 +804,7 @@
 
     const TAB_TITLES = {
       'dashboard': 'لوحة التحكم',
+      'invoices': 'الفواتير والمصروفات',
       'add-expense': 'تسجيل فاتورة / مصروف',
       'reports': 'التقارير التفصيلية',
       'categories': 'البنود الأساسية والفرعية',
@@ -758,7 +836,7 @@
     }
 
     function switchTab(tabId) {
-      ['dashboard', 'add-expense', 'reports', 'categories', 'workers'].forEach(id => {
+      ['dashboard', 'invoices', 'add-expense', 'reports', 'categories', 'workers'].forEach(id => {
         document.getElementById(`tab-${id}`).classList.add('hidden');
       });
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
@@ -797,6 +875,7 @@
           populateDropdowns();
           renderCategoriesLists();
           renderDashboard();
+          renderInvoicesPage();
           renderReports();
           renderWorkers();
           if (notify) showToast('تم تحديث البيانات');
@@ -817,20 +896,20 @@
     function populateDropdowns() {
       const expMain = document.getElementById('expMainCat');
       const filterMain = document.getElementById('filterMainCat');
-      const singleCatSelect = document.getElementById('singleCategoryReportSelect');
+      const invFilterMain = document.getElementById('invFilterMain');
       const expSub = document.getElementById('expSubCat');
       const filterSub = document.getElementById('filterSubCat');
       const workersDatalist = document.getElementById('workersDatalist');
 
       const curExpMain = expMain.value;
       const curFilterMain = filterMain.value;
-      const curSingleCat = singleCatSelect.value;
+      const curInvFilterMain = invFilterMain.value;
       const curExpSub = expSub.value;
       const curFilterSub = filterSub.value;
 
       expMain.innerHTML = '<option value="">اختر البند الرئيسي</option>';
       filterMain.innerHTML = '<option value="ALL">كل البنود الرئيسية</option>';
-      singleCatSelect.innerHTML = '';
+      invFilterMain.innerHTML = '<option value="ALL">كل البنود الرئيسية</option>';
 
       const allMainNames = new Set(state.mainCategories.map(c => c.Name));
       state.expenses.forEach(e => { if (e.Main_Category) allMainNames.add(e.Main_Category); });
@@ -838,7 +917,7 @@
       allMainNames.forEach(name => {
         expMain.innerHTML += `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
         filterMain.innerHTML += `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
-        singleCatSelect.innerHTML += `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
+        invFilterMain.innerHTML += `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
       });
 
       expSub.innerHTML = '<option value="">اختر البند الفرعي</option>';
@@ -852,9 +931,7 @@
 
       expMain.value = curExpMain;
       filterMain.value = curFilterMain || 'ALL';
-      if (curSingleCat && Array.from(allMainNames).includes(curSingleCat)) {
-        singleCatSelect.value = curSingleCat;
-      }
+      invFilterMain.value = curInvFilterMain || 'ALL';
       expSub.value = curExpSub;
       filterSub.value = curFilterSub || 'ALL';
     }
@@ -920,6 +997,82 @@
       }
     }
 
+    // ==================== DEDICATED INVOICES PAGE ====================
+    function renderInvoicesPage() {
+      const fType = document.getElementById('invFilterType').value;
+      const fAlloc = document.getElementById('invFilterAlloc').value;
+      const fMain = document.getElementById('invFilterMain').value;
+      const fSearch = document.getElementById('invFilterSearch').value.trim().toLowerCase();
+
+      const filtered = state.expenses.filter(exp => {
+        if (fType !== 'ALL' && exp.Type !== fType) return false;
+        if (fAlloc !== 'ALL' && exp.Allocation !== fAlloc) return false;
+        if (fMain !== 'ALL' && exp.Main_Category !== fMain) return false;
+        if (fSearch && !(exp.Item_Name || '').toLowerCase().includes(fSearch) && !(exp.Main_Category || '').toLowerCase().includes(fSearch)) return false;
+        return true;
+      }).reverse();
+
+      const sumTotal = filtered.reduce((acc, e) => acc + (parseFloat(e.Total_Amount) || 0), 0);
+      document.getElementById('invoicesPageSummary').innerHTML = `
+        <span class="font-bold text-slate-700">العدد: <strong class="text-blue-700">${filtered.length}</strong> فاتورة / حركة</span>
+        <span class="font-bold text-slate-700">الإجمالي المعروض: <strong class="text-blue-700 text-sm">${formatMoney(sumTotal)}</strong></span>
+      `;
+
+      const container = document.getElementById('invoicesListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-slate-400">لا توجد فواتير مطابقة</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(exp => {
+        const cleanDate = formatDateOnly(exp.Purchase_Date);
+        const isInv = exp.Type === 'فاتورة';
+        const allocBadge = exp.Allocation === 'مينا'
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700">شقة مينا</span>`
+          : (exp.Allocation === 'جرجس'
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700">شقة جرجس</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700">الاتنين (${formatNumber(exp.Mina_Share)} لكل شقة)</span>`);
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${isInv ? 'bg-blue-100/80 text-blue-800' : 'bg-amber-100/80 text-amber-800'}">${escapeHtml(exp.Type)}</span>
+                  <span class="text-[11px] font-extrabold text-slate-700">${escapeHtml(exp.Main_Category)}</span>
+                  <span class="text-[10px] text-slate-400">/ ${escapeHtml(exp.Sub_Category)}</span>
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-sm mt-1">${escapeHtml(exp.Item_Name)}</h4>
+                ${Number(exp.Quantity) > 1 ? `<div class="text-[11px] text-slate-500 mt-0.5">الكمية: ${exp.Quantity} × ${formatNumber(exp.Unit_Price)} ج.م</div>` : ''}
+              </div>
+
+              <div class="text-left shrink-0">
+                <div class="font-black text-base ${Number(exp.Total_Amount) < 0 ? 'text-red-600' : 'text-slate-900'}">${formatMoney(exp.Total_Amount)}</div>
+                <div class="text-[10px] text-slate-400">${cleanDate}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+              <div class="flex items-center gap-2">
+                ${allocBadge}
+                <span class="text-[10px] text-slate-400">بواسطة ${escapeHtml(exp.Added_By || '')}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="editExpense('${exp.ID}')" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 text-[11px] font-bold flex items-center gap-1 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  <span>تعديل</span>
+                </button>
+                <button onclick="deleteExpense('${exp.ID}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200 text-[11px] font-bold transition">
+                  حذف
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // ==================== ADD / EDIT EXPENSE OR INVOICE ====================
     function openNewExpenseForm() {
       resetExpenseFormState();
@@ -928,7 +1081,7 @@
 
     function cancelExpenseForm() {
       resetExpenseFormState();
-      switchTab('dashboard');
+      switchTab('invoices');
     }
 
     function resetExpenseFormState() {
@@ -964,16 +1117,16 @@
       const exp = state.expenses.find(e => e.ID === id);
       if (!exp) return;
 
+      closeCategoryModal();
       resetExpenseFormState();
       switchTab('add-expense');
 
       document.getElementById('editingExpenseId').value = exp.ID;
-      document.getElementById('expenseFormHeading').textContent = 'تعديل حركة / فاتورة مسجلة';
-      document.getElementById('headerTitle').textContent = 'تعديل حركة مسجلة';
+      document.getElementById('expenseFormHeading').textContent = 'تعديل فاتورة / حركة مسجلة';
+      document.getElementById('headerTitle').textContent = 'تعديل فاتورة مسجلة';
       document.getElementById('editModeBadge').classList.remove('hidden');
       document.getElementById('saveExpenseBtn').textContent = 'حفظ التعديلات';
 
-      // Hide multi-row add buttons when editing a single row record
       document.getElementById('addInvRowBtn').classList.add('hidden');
       document.getElementById('addRegRowBtn').classList.add('hidden');
 
@@ -1192,7 +1345,7 @@
           showToast(editingId ? 'تم حفظ التعديلات بنجاح' : 'تم حفظ الفاتورة بنجاح');
           resetExpenseFormState();
           await loadAllData(false);
-          switchTab('dashboard');
+          switchTab('invoices');
         } else {
           showToast('حدث خطأ: ' + (res.message || ''), true);
         }
@@ -1267,7 +1420,6 @@
 
       updateCharts(categoryTotals, totalMina, totalGerges);
 
-      // Filter Feed
       const fAlloc = document.getElementById('filterAllocation').value;
       const fMain = document.getElementById('filterMainCat').value;
       const fSub = document.getElementById('filterSubCat').value;
@@ -1400,7 +1552,7 @@
       });
     }
 
-    // ==================== DETAILED REPORTS ENGINE ====================
+    // ==================== DETAILED REPORTS & POPUP MODAL ====================
     function renderReports() {
       const expenses = state.expenses;
       let totalAll = 0, minaDirect = 0, minaShared = 0, gergesDirect = 0, gergesShared = 0;
@@ -1481,10 +1633,7 @@
           `;
         }).join('');
 
-      // 2. Render Single Category Report (% share of each item inside that category)
-      renderSingleCategoryReport();
-
-      // 3. Main Category Matrix Table
+      // 2. Main Category Matrix Table (Clicking opens POPUP MODAL!)
       const tbody = document.getElementById('detailedReportTableBody');
       const mainEntries = Object.entries(mainMap).sort((a, b) => b[1].total - a[1].total);
 
@@ -1493,7 +1642,7 @@
         : mainEntries.map(([cat, data]) => {
           const pct = totalAll > 0 ? ((data.total / totalAll) * 100).toFixed(1) : 0;
           return `
-            <tr class="hover:bg-slate-50 cursor-pointer" onclick="document.getElementById('singleCategoryReportSelect').value='${escapeHtml(cat)}'; renderSingleCategoryReport();">
+            <tr class="hover:bg-blue-50/50 cursor-pointer transition" onclick="openCategoryModal('${escapeHtml(cat).replace(/'/g, "\\'")}')">
               <td class="py-2.5 px-3 font-extrabold text-blue-700 underline decoration-blue-200">${escapeHtml(cat)}</td>
               <td class="py-2.5 px-3 text-slate-500">${data.count}</td>
               <td class="py-2.5 px-3 font-bold text-indigo-700">${formatMoney(data.mina)}</td>
@@ -1503,23 +1652,42 @@
             </tr>
           `;
         }).join('');
+
+      // 3. Full Cards per Main Category (زي ما كانت في الأول بالظبط: كهرباء وتحتها الحاجة، سباكة وتحتها الحاجة...)
+      const cardsContainer = document.getElementById('categoryDetailedCards');
+      cardsContainer.innerHTML = mainEntries.map(([cat, data]) => `
+        <div class="saas-panel p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <h4 class="font-black text-slate-900 text-sm">${escapeHtml(cat)}</h4>
+                <button onclick="openCategoryModal('${escapeHtml(cat).replace(/'/g, "\\'")}')" class="text-[10px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-md transition">تحليل %</button>
+              </div>
+              <span class="font-black text-blue-700 text-sm">${formatMoney(data.total)}</span>
+            </div>
+            <div class="divide-y divide-slate-50 max-h-64 overflow-y-auto text-xs">
+              ${data.items.map(item => `
+                <div class="py-1.5 flex items-center justify-between gap-2">
+                  <div class="truncate">
+                    <span class="text-[10px] text-slate-400">[${escapeHtml(item.Sub_Category)}]</span>
+                    <span class="font-semibold text-slate-800">${escapeHtml(item.Item_Name)}</span>
+                  </div>
+                  <span class="font-bold shrink-0 ${Number(item.Total_Amount) < 0 ? 'text-red-600' : 'text-slate-900'}">${formatMoney(item.Total_Amount)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between text-[11px] font-bold text-slate-500">
+            <span>مينا: ${formatMoney(data.mina)}</span>
+            <span>جرجس: ${formatMoney(data.gerges)}</span>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function renderSingleCategoryReport() {
-      const select = document.getElementById('singleCategoryReportSelect');
-      const container = document.getElementById('singleCategoryReportContainer');
-      const selectedCat = select.value;
-
-      if (!selectedCat) {
-        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">لا توجد بنود مسجلة بعد</p>';
-        return;
-      }
-
-      const catItems = state.expenses.filter(e => e.Main_Category === selectedCat);
-      if (catItems.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لا توجد مصاريف مسجلة لبند "${escapeHtml(selectedCat)}"</p>`;
-        return;
-      }
+    function openCategoryModal(categoryName) {
+      const catItems = state.expenses.filter(e => e.Main_Category === categoryName);
+      document.getElementById('modalCategoryTitle').textContent = `تفاصيل بند: ${categoryName}`;
 
       let catTotal = 0, catMina = 0, catGerges = 0;
       catItems.forEach(it => {
@@ -1528,57 +1696,61 @@
         catGerges += parseFloat(it.Gerges_Share) || 0;
       });
 
-      // Sort descending by absolute amount
       const sortedItems = [...catItems].sort((a, b) => (parseFloat(b.Total_Amount) || 0) - (parseFloat(a.Total_Amount) || 0));
 
-      container.innerHTML = `
-        <div class="space-y-4">
-          <!-- Category KPI Strip -->
-          <div class="grid grid-cols-3 gap-2.5 bg-blue-50/60 border border-blue-100 p-3 rounded-xl text-center">
-            <div>
-              <span class="text-[10px] text-slate-500 block">إجمالي بند ${escapeHtml(selectedCat)}</span>
-              <strong class="text-sm sm:text-base font-black text-blue-900">${formatMoney(catTotal)}</strong>
-            </div>
-            <div class="border-r border-blue-200/70">
-              <span class="text-[10px] text-indigo-600 block">نصيب مينا</span>
-              <strong class="text-sm sm:text-base font-black text-indigo-700">${formatMoney(catMina)}</strong>
-            </div>
-            <div class="border-r border-blue-200/70">
-              <span class="text-[10px] text-sky-600 block">نصيب جرجس</span>
-              <strong class="text-sm sm:text-base font-black text-sky-700">${formatMoney(catGerges)}</strong>
-            </div>
+      document.getElementById('modalCategoryBody').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 bg-blue-50/70 border border-blue-100 p-3 rounded-xl text-center">
+          <div>
+            <span class="text-[10px] text-slate-500 block">إجمالي ${escapeHtml(categoryName)}</span>
+            <strong class="text-sm sm:text-base font-black text-blue-900">${formatMoney(catTotal)}</strong>
           </div>
-
-          <!-- Items Breakdown with % Share of Category Total -->
-          <div class="space-y-2.5">
-            ${sortedItems.map(it => {
-              const amt = parseFloat(it.Total_Amount) || 0;
-              const pct = catTotal > 0 ? ((amt / catTotal) * 100) : 0;
-              const barWidth = Math.max(0, Math.min(100, pct));
-
-              return `
-                <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1.5">
-                  <div class="flex items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0 flex-1">
-                      <span class="font-extrabold text-slate-900">${escapeHtml(it.Item_Name)}</span>
-                      <span class="text-[10px] text-slate-400 mr-1.5">(${escapeHtml(it.Sub_Category)} • ${escapeHtml(it.Allocation)})</span>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2">
-                      <span class="font-black ${amt < 0 ? 'text-red-600' : 'text-slate-900'}">${formatMoney(amt)}</span>
-                      <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-blue-600 text-white min-w-[52px] text-center">
-                        ${pct.toFixed(1)}%
-                      </span>
-                    </div>
-                  </div>
-                  <div class="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden">
-                    <div class="bg-blue-600 h-full rounded-full" style="width: ${barWidth}%"></div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div class="border-r border-blue-200/70">
+            <span class="text-[10px] text-indigo-600 block">نصيب مينا</span>
+            <strong class="text-sm sm:text-base font-black text-indigo-700">${formatMoney(catMina)}</strong>
+          </div>
+          <div class="border-r border-blue-200/70">
+            <span class="text-[10px] text-sky-600 block">نصيب جرجس</span>
+            <strong class="text-sm sm:text-base font-black text-sky-700">${formatMoney(catGerges)}</strong>
           </div>
         </div>
+
+        <div class="space-y-2.5">
+          ${sortedItems.map(it => {
+            const amt = parseFloat(it.Total_Amount) || 0;
+            const pct = catTotal > 0 ? ((amt / catTotal) * 100) : 0;
+            const barWidth = Math.max(0, Math.min(100, pct));
+
+            return `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-extrabold text-slate-900">${escapeHtml(it.Item_Name)}</span>
+                    <span class="block text-[10px] text-slate-400">${escapeHtml(it.Sub_Category)} • ${escapeHtml(it.Allocation)} • ${formatDateOnly(it.Purchase_Date)}</span>
+                  </div>
+                  <div class="shrink-0 flex items-center gap-2">
+                    <span class="font-black ${amt < 0 ? 'text-red-600' : 'text-slate-900'}">${formatMoney(amt)}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-blue-600 text-white min-w-[50px] text-center">
+                      ${pct.toFixed(1)}%
+                    </span>
+                    <button onclick="editExpense('${it.ID}')" title="تعديل" class="p-1 text-blue-600 hover:bg-blue-100 rounded-lg">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-blue-600 h-full rounded-full" style="width: ${barWidth}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
       `;
+
+      document.getElementById('categoryDetailsModal').classList.remove('hidden');
+    }
+
+    function closeCategoryModal() {
+      document.getElementById('categoryDetailsModal').classList.add('hidden');
     }
 
     function exportReportCSV() {
